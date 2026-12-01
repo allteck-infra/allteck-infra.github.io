@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allteck-infra.github.io/sitemap.xml
