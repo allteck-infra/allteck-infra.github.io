@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5kYxGizrPqBYkfsLbzGOonzxKP5kQ751rcLBGfSHBx4='; style-src 'sha256-Ucp8+Iy2NcO+Ab7TA4+DijM4EnWBHU/fZ9J1ERxlzPc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a6FehOxyn8iCEMBZ8+lHRKQOqVB2+KDvI1mJQwj2/wo='; style-src 'sha256-LCcpSZ3DDPX3uxYeP0UYxM2KYj7auXSyq4lLlhb3LyM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,6 +103,45 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.step:nth-child(2)::after{display:none}}
 @media(max-width:760px){.hero .wrap,.sec-head,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:380px}.links{display:none}.lang{margin-left:auto}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.pillars{gap:16px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sol{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg);display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--blue)}
+.sol .tag{font-size:14px;font-weight:600;color:var(--blue)}
+.sol .pain{color:var(--soft)}
+.sol ul{margin:4px 0 0;padding:0;list-style:none}
+.sol li{padding:8px 0 8px 22px;border-top:1px solid var(--line);position:relative}
+.sol li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.src{margin-top:20px;font-size:13px;color:var(--soft)}
+.check-band{background:var(--panel)}
+.check{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.check-intro{position:sticky;top:88px}
+.check-intro>p{color:var(--soft);margin-top:14px;font-size:17px}
+.quiz{display:grid;gap:14px}
+.qgroup{font-weight:700;font-family:"Red Hat Display",system-ui,sans-serif;font-size:18px;margin-top:10px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);margin:0}
+.q legend{padding:0;font-weight:600;margin-bottom:10px;float:left;width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts input:checked+span{color:#fff}
+.opts label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.opts label:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+.result{margin-top:24px;border-radius:16px;background:var(--navy);color:#fff;padding:24px}
+.result h3{font-size:22px}
+.result .muted{color:#b9c6e2;font-size:15px;margin-top:6px}
+.prog{height:8px;border-radius:99px;background:#22366a;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sky);width:0}
+.area{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-top:16px;align-items:center}
+.area .lv{font-weight:700;white-space:nowrap}
+.area .bar{grid-column:1/-1;height:10px;border-radius:99px;background:#22366a;overflow:hidden}
+.area .bar i{display:block;height:100%;width:0}
+.lv-low{color:#7ee2a8}.lv-mid{color:#ffd166}.lv-high{color:#ff8a8a}
+.bar .b-low{background:#2fbf71}.bar .b-mid{background:#f2b632}.bar .b-high{background:#ff5d5d}
+.prio{margin:18px 0 0;padding-left:20px}
+.prio li{margin-top:8px}
+.ractions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn.ghost{border:1px solid #4d63a0;color:#fff;background:transparent}
+@media(max-width:900px){.sols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.check{grid-template-columns:minmax(0,1fr)}.check-intro{position:static}}
 </style>
 </head>
 <body>
@@ -114,7 +153,8 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
     </a>
     <div class="links">
       <a href="#services"><span lang="en">Services</span><span lang="pt">Serviços</span></a>
-      <a href="#how"><span lang="en">How we work</span><span lang="pt">Como atuamos</span></a>
+      <a href="#solutions"><span lang="en">Solutions</span><span lang="pt">Soluções</span></a>
+      <a href="#check"><span lang="en">Free check</span><span lang="pt">Diagnóstico</span></a>
       <a href="#about"><span lang="en">About</span><span lang="pt">Sobre</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="pt">Contato</span></a>
     </div>
@@ -132,7 +172,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
       <p class="lead"><span lang="en">Technology, management and execution for companies that want to be more organized, more efficient and ready for new opportunities, in the USA, Brazil and beyond.</span><span lang="pt">Tecnologia, gestão e execução para empresas mais organizadas, eficientes e preparadas para novas oportunidades, no Brasil, nos EUA e no mundo.</span></p>
       <div class="ctas">
         <a class="btn pri" href="#contact"><span lang="en">Talk to Allteck</span><span lang="pt">Fale com a Allteck</span> →</a>
-        <a class="btn sec" href="#services"><span lang="en">See what we do</span><span lang="pt">Veja o que fazemos</span></a>
+        <a class="btn sec" href="#check"><span lang="en">Free 2-minute check</span><span lang="pt">Diagnóstico grátis</span></a>
       </div>
       <div class="pillars">
         <div><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V8M16 20V4M22 20H2"/></svg><span lang="en">More efficiency</span><span lang="pt">Mais eficiência</span></div>
@@ -172,6 +212,59 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
       <p><span lang="en">We act as the operational structure behind your company: the systems, controls, documents and logistics that let it grow without breaking.</span><span lang="pt">Atuamos como a estrutura operacional da sua empresa: os sistemas, controles, documentos e a logística que permitem crescer sem perder o controle.</span></p>
     </div>
     <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="en">Three problems we solve remotely.</span><span lang="pt">Três problemas que resolvemos a distância.</span></h2>
+      <p><span lang="en">Real, current pain points for growing companies. Each starts with a remote diagnosis and ends with the fix in place.</span><span lang="pt">Dores reais e atuais de empresas em crescimento. Cada uma começa com um diagnóstico remoto e termina com a solução funcionando.</span></p>
+    </div>
+    <div class="sols">
+      <article class="sol">
+        <p class="tag"><span lang="en">Brazil · Urgent</span><span lang="pt">Brasil · Urgente</span></p>
+        <h3><span lang="en">Tax reform invoicing (IBS/CBS)</span><span lang="pt">Notas fiscais da Reforma Tributária (IBS/CBS)</span></h3>
+        <p class="pain"><span lang="en">Since August 3, 2026, Brazilian e-invoices (NF-e) without the new IBS/CBS fields can be rejected, which stops billing and deliveries. In 2027, PIS and Cofins end and the CBS rate rises.</span><span lang="pt">Desde 3 de agosto de 2026, NF-e sem os novos campos de IBS/CBS podem ser rejeitadas, o que trava faturamento e entregas. Em 2027, PIS e Cofins acabam e a alíquota da CBS sobe.</span></p>
+        <ul>
+          <li><span lang="en">Remote review of your ERP or invoicing system</span><span lang="pt">Revisão remota do seu ERP ou emissor de notas</span></li>
+          <li><span lang="en">Rejection analysis and field mapping</span><span lang="pt">Análise de rejeições e mapeamento de campos</span></li>
+          <li><span lang="en">Fixes implemented, with your accountant</span><span lang="pt">Ajustes implantados, junto com seu contador</span></li>
+        </ul>
+      </article>
+      <article class="sol">
+        <p class="tag"><span lang="en">Brazil · USA</span><span lang="pt">Brasil · EUA</span></p>
+        <h3><span lang="en">Security and backup check-up</span><span lang="pt">Check-up de segurança e backup</span></h3>
+        <p class="pain"><span lang="en">Small companies are prime targets: weak passwords, no two-factor login and untested backups turn one phishing email into days of downtime.</span><span lang="pt">Pequenas empresas são alvos preferidos: senhas fracas, login sem dois fatores e backups nunca testados transformam um e-mail falso em dias de operação parada.</span></p>
+        <ul>
+          <li><span lang="en">Remote audit of accounts, access and backups</span><span lang="pt">Auditoria remota de contas, acessos e backups</span></li>
+          <li><span lang="en">Two-factor login and password manager rollout</span><span lang="pt">Implantação de login em dois fatores e gerenciador de senhas</span></li>
+          <li><span lang="en">Monthly monitoring and restore tests</span><span lang="pt">Monitoramento mensal e testes de restauração</span></li>
+        </ul>
+      </article>
+      <article class="sol">
+        <p class="tag"><span lang="en">International</span><span lang="pt">Internacional</span></p>
+        <h3><span lang="en">Brazil market entry operations</span><span lang="pt">Operação para entrar no Brasil</span></h3>
+        <p class="pain"><span lang="en">Foreign companies selling ANVISA-regulated products need a legally established partner in Brazil, plus local invoicing, distributors and documentation in Portuguese.</span><span lang="pt">Empresas estrangeiras que vendem produtos regulados pela ANVISA precisam de um parceiro legalmente constituído no Brasil, além de faturamento local, distribuidores e documentação em português.</span></p>
+        <ul>
+          <li><span lang="en">Readiness assessment, in English</span><span lang="pt">Avaliação de prontidão, em inglês</span></li>
+          <li><span lang="en">Regulatory, commercial and invoicing setup</span><span lang="pt">Estrutura regulatória, comercial e de faturamento</span></li>
+          <li><span lang="en">Coordination with licensed local partners</span><span lang="pt">Coordenação com parceiros locais habilitados</span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="src"><span lang="en">Sources: Receita Federal / CGIBS schedule for IBS and CBS on e-invoices; ANVISA, "Exporting to Brazil".</span><span lang="pt">Fontes: cronograma Receita Federal / CGIBS para IBS e CBS nos documentos fiscais; ANVISA, "Exporting to Brazil".</span></p>
+  </div>
+</section>
+
+<section class="band check-band" id="check">
+  <div class="wrap check">
+    <div class="check-intro">
+      <h2><span lang="en">Free 2-minute operations check.</span><span lang="pt">Diagnóstico gratuito em 2 minutos.</span></h2>
+      <p><span lang="en">Answer nine questions and get your risk level in invoicing, security and operations, with your top three priorities. Nothing is sent or stored: the result stays on your screen.</span><span lang="pt">Responda nove perguntas e veja seu nível de risco em notas fiscais, segurança e operação, com suas três prioridades. Nada é enviado nem armazenado: o resultado fica só na sua tela.</span></p>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+    <form class="quiz" id="quiz"></form>
   </div>
 </section>
 
@@ -275,6 +368,61 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
   setLang(saved==='pt'?'pt':'en');
   document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
   document.getElementById('btn-pt').addEventListener('click',()=>setLang('pt'));
+
+  const QS=[
+    {a:0,en:'Our invoicing system already fills the IBS/CBS fields on NF-e.',pt:'Nosso sistema já preenche os campos de IBS/CBS na NF-e.',fx:{en:'Adapt your invoicing system to IBS/CBS before rejections stop billing.',pt:'Adaptar o emissor de notas ao IBS/CBS antes que rejeições travem o faturamento.'}},
+    {a:0,en:'We have had no NF-e rejections since August 2026.',pt:'Não tivemos rejeições de NF-e desde agosto de 2026.',fx:{en:'Analyse NF-e rejections and fix the field mapping.',pt:'Analisar as rejeições de NF-e e corrigir o mapeamento de campos.'}},
+    {a:0,en:'We know what changes for us in 2027 (CBS rate up, PIS/Cofins end).',pt:'Sabemos o que muda para nós em 2027 (CBS sobe, PIS/Cofins acabam).',fx:{en:'Map the 2027 impact on prices, margins and systems.',pt:'Mapear o impacto de 2027 em preços, margens e sistemas.'}},
+    {a:1,en:'All critical accounts (email, bank, ERP) use two-factor login.',pt:'Todas as contas críticas (e-mail, banco, ERP) usam login em dois fatores.',fx:{en:'Turn on two-factor login for every critical account.',pt:'Ativar login em dois fatores em todas as contas críticas.'}},
+    {a:1,en:'We have off-site backups and tested a restore in the last 90 days.',pt:'Temos backup fora da empresa e testamos uma restauração nos últimos 90 dias.',fx:{en:'Set up off-site backups and test a full restore.',pt:'Criar backup fora da empresa e testar uma restauração completa.'}},
+    {a:1,en:'The team uses a password manager; no shared or reused passwords.',pt:'A equipe usa gerenciador de senhas; sem senhas compartilhadas ou repetidas.',fx:{en:'Roll out a password manager and remove shared passwords.',pt:'Implantar gerenciador de senhas e acabar com senhas compartilhadas.'}},
+    {a:2,en:'Billing, inventory and approvals run in systems, not spreadsheets.',pt:'Faturamento, estoque e aprovações rodam em sistemas, não em planilhas.',fx:{en:'Automate billing, inventory and approvals.',pt:'Automatizar faturamento, estoque e aprovações.'}},
+    {a:2,en:'Contracts, proposals and regulatory documents are organized and current.',pt:'Contratos, propostas e documentos regulatórios estão organizados e em dia.',fx:{en:'Organize contracts and regulatory files in one controlled place.',pt:'Organizar contratos e documentos regulatórios em um lugar controlado.'}},
+    {a:2,en:'We have a plan and partners to operate in a new country (Brazil or USA).',pt:'Temos plano e parceiros para operar em um novo país (Brasil ou EUA).',fx:{en:'Build a market entry plan with local partners.',pt:'Montar um plano de entrada com parceiros locais.'}}
+  ];
+  const AREAS=[{en:'Invoicing & tax reform',pt:'Notas fiscais e Reforma Tributária'},{en:'Security & backup',pt:'Segurança e backup'},{en:'Operations & expansion',pt:'Operação e expansão'}];
+  const OPTS=[{v:0,en:'Yes',pt:'Sim'},{v:1,en:'Partly',pt:'Em parte'},{v:2,en:'No',pt:'Não'},{v:2,en:'Not sure',pt:'Não sei'}];
+  const L=()=>root.dataset.lang==='pt'?'pt':'en';
+  const both=(o)=>`<span lang="en">${o.en}</span><span lang="pt">${o.pt}</span>`;
+  const quiz=document.getElementById('quiz');
+  const res=document.getElementById('result');
+  const ans=new Array(QS.length).fill(null);
+  let html='';
+  QS.forEach((q,i)=>{
+    if(i===0||QS[i-1].a!==q.a) html+=`<p class="qgroup">${both(AREAS[q.a])}</p>`;
+    html+=`<fieldset class="q"><legend>${i+1}. ${both(q)}</legend><div class="opts">`+OPTS.map((o,j)=>`<label><input type="radio" name="q${i}" id="q${i}o${j}" value="${o.v}"><span>${both(o)}</span></label>`).join('')+`</div></fieldset>`;
+  });
+  quiz.innerHTML=html;
+  const level=(s)=>s<=1?'low':s<=3?'mid':'high';
+  const LV={low:{en:'Low risk',pt:'Risco baixo'},mid:{en:'Medium risk',pt:'Risco médio'},high:{en:'High risk',pt:'Risco alto'}};
+  let lastText='';
+  const render=()=>{
+    const n=ans.filter(v=>v!==null).length;
+    if(n<QS.length){
+      res.innerHTML=`<h3>${both({en:'Your result',pt:'Seu resultado'})}</h3><p class="muted">${both({en:`${n} of ${QS.length} answered`,pt:`${n} de ${QS.length} respondidas`})}</p><div class="prog"><i id="pg"></i></div>`;
+      document.getElementById('pg').style.width=(n/QS.length*100)+'%';
+      return;
+    }
+    const sc=[0,0,0]; QS.forEach((q,i)=>sc[q.a]+=ans[i]);
+    const idx=QS.map((q,i)=>i).filter(i=>ans[i]>0).sort((x,y)=>ans[y]-ans[x]||x-y).slice(0,3);
+    let h=`<h3>${both({en:'Your result',pt:'Seu resultado'})}</h3>`;
+    AREAS.forEach((a,k)=>{const lv=level(sc[k]);h+=`<div class="area"><span>${both(a)}</span><span class="lv lv-${lv}">${both(LV[lv])}</span><div class="bar"><i class="b-${lv}" id="bar${k}"></i></div></div>`;});
+    if(idx.length){h+=`<p class="muted">${both({en:'Your top priorities:',pt:'Suas prioridades:'})}</p><ol class="prio">`+idx.map(i=>`<li>${both(QS[i].fx)}</li>`).join('')+`</ol>`;}
+    else{h+=`<p class="muted">${both({en:'Strong position. Talk to us about scaling it to new markets.',pt:'Posição sólida. Fale com a gente para levar isso a novos mercados.'})}</p>`;}
+    h+=`<div class="ractions"><a class="btn pri" id="send" href="#">${both({en:'Send result to Allteck',pt:'Enviar resultado à Allteck'})} →</a><button class="btn ghost" type="button" id="copyres">${both({en:'Copy result',pt:'Copiar resultado'})}</button></div>`;
+    res.innerHTML=h;
+    sc.forEach((s,k)=>{document.getElementById('bar'+k).style.width=Math.max(8,s/6*100)+'%';});
+    const l=L();
+    lastText=(l==='pt'?'Diagnóstico Allteck Infra':'Allteck Infra operations check')+'\n'+AREAS.map((a,k)=>`${a[l]}: ${LV[level(sc[k])][l]}`).join('\n')+(idx.length?'\n\n'+(l==='pt'?'Prioridades:':'Priorities:')+'\n'+idx.map((i,r)=>`${r+1}. ${QS[i].fx[l]}`).join('\n'):'');
+    document.getElementById('send').href='mailto:elisondiniz@gmail.com?subject='+encodeURIComponent(l==='pt'?'Diagnóstico Allteck Infra':'Allteck Infra operations check')+'&body='+encodeURIComponent(lastText);
+    const cb=document.getElementById('copyres');
+    cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);cb.textContent=l==='pt'?'Copiado':'Copied'}catch(e){cb.textContent=l==='pt'?'Selecione e copie':'Select and copy'}});
+  };
+  quiz.addEventListener('change',e=>{const m=e.target.name&&e.target.name.match(/^q(\d+)$/);if(m){ans[+m[1]]=+e.target.value;render();}});
+  quiz.addEventListener('submit',e=>e.preventDefault());
+  render();
+  document.getElementById('btn-en').addEventListener('click',render);
+  document.getElementById('btn-pt').addEventListener('click',render);
 
   const cm=document.getElementById('copy-mail');
   cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('elisondiniz@gmail.com');cm.textContent=root.dataset.lang==='pt'?'Copiado':'Copied'}catch(e){cm.textContent=root.dataset.lang==='pt'?'Selecione e copie':'Select and copy'}});
