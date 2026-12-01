@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YroG/P3QQCEX4hm7D/RuPbPYp415EjOvSEhv+9xNSU4='; style-src 'sha256-EFZOniFp18i02Av6oVfmeEw003OEawrNQTODwV8CJ3k=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s='; style-src 'sha256-AFc/Apsst8uTSIf5jhyM3+aAZ+XRixs40FlSoOEBh/4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -176,7 +176,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 @media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.board{gap:8px}}
 
 /* motion */
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes up{from{transform:translateY(14px)}to{transform:none}}
 .anim .hero h1,.anim .hero .lead,.anim .hero .ctas{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .anim .hero .lead{animation-delay:.15s}.anim .hero .ctas{animation-delay:.3s}
 .anim .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
@@ -396,8 +396,8 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
     <div class="cbox">
       <div><div class="k">E-mail</div><div class="v"><a href="mailto:elisondiniz@gmail.com">elisondiniz@gmail.com</a><button class="copy" id="copy-mail" type="button"><span lang="en">Copy</span><span lang="pt">Copiar</span></button></div></div>
       <div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/elisondiniz/" rel="noopener noreferrer">linkedin.com/in/elisondiniz</a></div></div>
-      <div><div class="k"><span lang="en">Where we operate</span><span lang="pt">Onde atuamos</span></div><div class="v"><span lang="en">Based in Brazil · Serving the USA and international clients</span><span lang="pt">Sede no Brasil · Atendendo EUA e clientes internacionais</span></div></div>
-      <a class="btn pri" href="mailto:elisondiniz@gmail.com?subject=Allteck%20Infra"><span lang="en">Talk to Allteck</span><span lang="pt">Fale com a Allteck</span> →</a>
+      <div><div class="k"><span lang="en">Where we operate</span><span lang="pt">Onde atuamos</span></div><div class="v"><span lang="en">Based in Brazil · Serving clients worldwide</span><span lang="pt">Sede no Brasil · Atendimento no Brasil e no exterior</span></div></div>
+      <a class="btn pri" href="mailto:elisondiniz@gmail.com?subject=Allteck%20Group"><span lang="en">Talk to Allteck</span><span lang="pt">Fale com a Allteck</span> →</a>
     </div>
   </div>
 </section>
@@ -405,7 +405,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>© 2026 Allteck Group · <span lang="en">Technology that sustains your growth</span><span lang="pt">Tecnologia que sustenta o seu crescimento</span></span>
-    <span>allteck-infra.github.io · <span lang="en">USA · Brazil · International</span><span lang="pt">Brasil · EUA · Internacional</span></span>
+    <span>allteck-infra.github.io · <span lang="en">Brazil · International</span><span lang="pt">Brasil · Internacional</span></span>
   </div>
 </footer>
 
@@ -529,7 +529,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 (()=>{try{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('anim');
 const els=[...document.querySelectorAll('.sec-head,#svc>*,.sol,.step,.check-intro,.game>*,.who,.founder,.cofounder,.facts,.cbox,#how .wrap>h2,.contact .wrap>div>h2,.contact .lead')];
 const n=new Map();els.forEach(e=>{const p=e.parentElement,k=n.get(p)||0;n.set(p,k+1);e.classList.add('rv');e.style.transitionDelay=Math.min(k,5)*90+'ms';});
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},1400);}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},1400);}),{rootMargin:'0px 0px -40px 0px',threshold:.01});
 els.forEach(e=>io.observe(e));}catch(e){}})();
 </script>
 </body>
