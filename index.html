@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DxxFLlKVZ6zSocgBDfmXIM8q7pkM/doL5VvDox0Al9I='; style-src 'sha256-rEp5DJiC0CboxUbl9+0clS/C6ZfvtVw2Vft36sGiOHw=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YroG/P3QQCEX4hm7D/RuPbPYp415EjOvSEhv+9xNSU4='; style-src 'sha256-EFZOniFp18i02Av6oVfmeEw003OEawrNQTODwV8CJ3k=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -169,6 +169,17 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 .gc:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.gc{transition:none}}
 @media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.board{gap:8px}}
+
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.anim .hero h1,.anim .hero .lead,.anim .hero .ctas{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.anim .hero .lead{animation-delay:.15s}.anim .hero .ctas{animation-delay:.3s}
+.anim .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.anim .rv.in{opacity:1;transform:none}
+.anim .btn{transition:transform .25s ease,box-shadow .25s ease}
+.anim .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,107,255,.28)}
+.anim .sol.in:hover,.anim #svc>.in:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,24,56,.18)}
+@media (prefers-reduced-motion:reduce){.anim .hero h1,.anim .hero .lead,.anim .hero .ctas{animation:none}.anim .rv{opacity:1;transform:none;transition:none}.anim .btn:hover,.anim .sol.in:hover,.anim #svc>.in:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -468,8 +479,8 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
     res.innerHTML=h;
     sc.forEach((s,k)=>{document.getElementById('bar'+k).style.width=Math.max(8,s/6*100)+'%';});
     const l=L();
-    lastText=(l==='pt'?'Diagnóstico Allteck Infra':'Allteck Infra operations check')+'\n'+AREAS.map((a,k)=>`${a[l]}: ${LV[level(sc[k])][l]}`).join('\n')+(idx.length?'\n\n'+(l==='pt'?'Prioridades:':'Priorities:')+'\n'+idx.map((i,r)=>`${r+1}. ${QS[i].fx[l]}`).join('\n'):'');
-    document.getElementById('send').href='mailto:elisondiniz@gmail.com?subject='+encodeURIComponent(l==='pt'?'Diagnóstico Allteck Infra':'Allteck Infra operations check')+'&body='+encodeURIComponent(lastText);
+    lastText=(l==='pt'?'Diagnóstico Allteck Group':'Allteck Group operations check')+'\n'+AREAS.map((a,k)=>`${a[l]}: ${LV[level(sc[k])][l]}`).join('\n')+(idx.length?'\n\n'+(l==='pt'?'Prioridades:':'Priorities:')+'\n'+idx.map((i,r)=>`${r+1}. ${QS[i].fx[l]}`).join('\n'):'');
+    document.getElementById('send').href='mailto:elisondiniz@gmail.com?subject='+encodeURIComponent(l==='pt'?'Diagnóstico Allteck Group':'Allteck Group operations check')+'&body='+encodeURIComponent(lastText);
     const cb=document.getElementById('copyres');
     cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastText);cb.textContent=l==='pt'?'Copiado':'Copied'}catch(e){cb.textContent=l==='pt'?'Selecione e copie':'Select and copy'}});
   };
@@ -507,6 +518,12 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
   const cm=document.getElementById('copy-mail');
   cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('elisondiniz@gmail.com');cm.textContent=root.dataset.lang==='pt'?'Copiado':'Copied'}catch(e){cm.textContent=root.dataset.lang==='pt'?'Selecione e copie':'Select and copy'}});
 }
+
+(()=>{try{if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('anim');
+const els=[...document.querySelectorAll('.sec-head,#svc>*,.sol,.step,.check-intro,.game>*,.who,.founder,.cofounder,.facts,.cbox,#how .wrap>h2,.contact .wrap>div>h2,.contact .lead')];
+const n=new Map();els.forEach(e=>{const p=e.parentElement,k=n.get(p)||0;n.set(p,k+1);e.classList.add('rv');e.style.transitionDelay=Math.min(k,5)*90+'ms';});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},1400);}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+els.forEach(e=>io.observe(e));}catch(e){}})();
 </script>
 </body>
 </html>
