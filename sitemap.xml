@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://allteck-infra.github.io/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
-  <url><loc>https://allteck-infra.github.io/alltekcar/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://allteck-infra.github.io/alltekcar/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://allteck-infra.github.io/alltekcar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://allteck-infra.github.io/alltekcar/en/"/>
+  </url>
+  <url><loc>https://allteck-infra.github.io/alltekcar/en/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://allteck-infra.github.io/alltekcar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://allteck-infra.github.io/alltekcar/en/"/>
+  </url>
   <url><loc>https://allteck-infra.github.io/eletroposto/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
 </urlset>
