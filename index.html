@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5kYxGizrPqBYkfsLbzGOonzxKP5kQ751rcLBGfSHBx4='; style-src 'sha256-Ucp8+Iy2NcO+Ab7TA4+DijM4EnWBHU/fZ9J1ERxlzPc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Crect width=%2230%22 height=%2230%22 rx=%226%22 fill=%22%230a1838%22/%3E%3Cpath d=%22M15 4 26 25H19L15 17 11 25H4Z%22 fill=%22%23c9d3e3%22/%3E%3Cpath d=%22M15 11 20 22H10Z%22 fill=%22%231f6bff%22/%3E%3C/svg%3E">
+<title>Allteck Infra</title>
+<meta name="description" content="Allteck Infra: the operational backbone for growing companies in the USA, Brazil and beyond. Technology, automation, management, compliance, digital presence and logistics under one partner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident company website, whole from navigation to footer
+   IDEA   the folder's "structure": an operation built in stacked layers, like infrastructure
+   PICTURE isometric stack of six glowing slabs, one per service area, on the brand navy
+   COLOUR brand navy #0a1838 bands, electric blue #1f6bff, silver #c9d3e3, white
+   TYPE   Red Hat Display 800 (echoes the geometric logo) + Red Hat Text
+   LAYOUT navy hero with title and stack; white service grid; navy process band; founder; contact; footer. Stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#060d1f);--ink:light-dark(#0b1430,#e8eefb);--soft:light-dark(#4a5672,#a9b6d0);--panel:light-dark(#f3f6fc,#0d1830);--line:light-dark(#dbe2ef,#1d2b4a);--navy:#0a1838;--navy2:#0f2350;--blue:#1f6bff;--sky:#6fa2ff;--silver:#c9d3e3}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+[data-lang=en] [lang=pt],[data-lang=pt] [lang=en]{display:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.dark{background:var(--navy);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px "Red Hat Display",sans-serif;letter-spacing:.02em}
+.logo b{color:var(--sky);font-weight:800}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:#d6e0f5;font-weight:500;padding:10px 0}
+.links a:hover{color:#fff}
+.lang{display:flex;border:1px solid #3a4f80;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;font-weight:600;font-size:14px;color:#c9d3e3;min-height:28px}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lang button:focus-visible,.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:radial-gradient(120% 90% at 85% 40%,#17357a 0%,var(--navy) 60%);color:#fff;padding-top:clamp(40px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 span.hl{color:var(--sky)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#d6e0f5;margin-top:20px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:#3b7fff}
+.btn.sec{border:1px solid #4d63a0;color:#fff}
+.btn.sec:hover{border-color:#fff}
+.pillars{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-bottom:clamp(40px,5vw,72px);color:#c9d3e3;font-weight:600}
+.pillars div{display:flex;align-items:center;gap:10px}
+.pillars svg{width:26px;height:26px;stroke:var(--sky);fill:none;stroke-width:1.8}
+.fig{position:relative;aspect-ratio:1/0.92;max-height:560px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.slab{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media(prefers-reduced-motion:reduce){.slab{animation:none}html{scroll-behavior:auto}}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:48px}
+.sec-head p{color:var(--soft);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.card .ico{width:48px;height:48px;border-radius:12px;background:var(--navy);display:grid;place-items:center;margin-bottom:18px}
+.card .ico svg{width:26px;height:26px;stroke:var(--sky);fill:none;stroke-width:1.8}
+.card ul{margin:14px 0 0;padding:0;list-style:none;color:var(--soft)}
+.card li{padding:6px 0;border-top:1px solid var(--line)}
+.card li:first-child{border-top:0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;position:relative}
+.step{padding:0 20px 0 0;position:relative}
+.step .dot{width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px #1f6bff33;margin-bottom:22px;position:relative;z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;top:10px;left:22px;right:0;height:2px;background:linear-gradient(90deg,var(--blue),#2b4a8a)}
+.step p{color:#c9d3e3;margin-top:10px}
+.integr{margin-top:56px;padding:28px;border-radius:16px;background:var(--navy2);border:1px solid #23396e;font-size:18px;color:#e3eaf8}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.who li{padding:14px 0;border-top:1px solid var(--line);list-style:none}
+.who ul{padding:0;margin:20px 0 0}
+.founder{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px}
+.founder .role{color:var(--blue);font-weight:600;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.facts div{border-top:2px solid var(--blue);padding-top:12px}
+.facts strong{display:block;font:800 clamp(26px,3vw,34px) "Red Hat Display",sans-serif;white-space:nowrap}
+.facts span{color:var(--soft);font-size:15px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.twins{margin:0 0 22px;font-size:17px}
+.bio{margin-top:12px;color:var(--soft)}
+.cofounder{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.inlink{display:inline-block;margin-top:10px;color:var(--blue);font-weight:600;text-decoration:none;padding:6px 0}
+.li-row{margin-top:4px}
+.cbox{background:var(--navy2);border:1px solid #23396e;border-radius:16px;padding:28px;display:grid;gap:18px}
+.cbox .k{color:#9fb2d8;font-size:14px}
+.cbox .v{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.cbox .v a{text-decoration:none;color:#fff}
+.copy{all:unset;cursor:pointer;font-size:14px;color:var(--sky);font-weight:600;margin-left:10px;padding:6px 0}
+footer{background:#050c20;color:#9fb2d8;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.step:nth-child(2)::after{display:none}}
+@media(max-width:760px){.hero .wrap,.sec-head,.split,.contact .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:380px}.links{display:none}.lang{margin-left:auto}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.pillars{gap:16px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Allteck Infra home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 27H20L15 17 10 27H2Z" fill="#c9d3e3"/><path d="M15 9 22 23H8Z" fill="#1f6bff"/></svg>
+      <span>ALLTECK <b>INFRA</b></span>
+    </a>
+    <div class="links">
+      <a href="#services"><span lang="en">Services</span><span lang="pt">Serviços</span></a>
+      <a href="#how"><span lang="en">How we work</span><span lang="pt">Como atuamos</span></a>
+      <a href="#about"><span lang="en">About</span><span lang="pt">Sobre</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="pt">Contato</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="btn-en" type="button" aria-pressed="true">EN</button>
+      <button id="btn-pt" type="button" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span lang="en">Your company can go <span class="hl">further.</span></span><span lang="pt">Sua empresa pode ir <span class="hl">mais longe.</span></span></h1>
+      <p class="lead"><span lang="en">Technology, management and execution for companies that want to be more organized, more efficient and ready for new opportunities, in the USA, Brazil and beyond.</span><span lang="pt">Tecnologia, gestão e execução para empresas mais organizadas, eficientes e preparadas para novas oportunidades, no Brasil, nos EUA e no mundo.</span></p>
+      <div class="ctas">
+        <a class="btn pri" href="#contact"><span lang="en">Talk to Allteck</span><span lang="pt">Fale com a Allteck</span> →</a>
+        <a class="btn sec" href="#services"><span lang="en">See what we do</span><span lang="pt">Veja o que fazemos</span></a>
+      </div>
+      <div class="pillars">
+        <div><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V8M16 20V4M22 20H2"/></svg><span lang="en">More efficiency</span><span lang="pt">Mais eficiência</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span lang="en">More security</span><span lang="pt">Mais segurança</span></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span lang="en">More control</span><span lang="pt">Mais controle</span></div>
+      </div>
+    </div>
+    <div class="fig" role="img" aria-label="Six integrated layers forming one operational structure">
+      <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16306e"/><stop offset="1" stop-color="#0b1a40"/></linearGradient>
+          <linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#21459a"/><stop offset="1" stop-color="#102457"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#1f6bff" stop-opacity="0"/></radialGradient>
+          <g id="slab">
+            <path d="M100 0 300 100V128L100 28Z" fill="url(#gl)"/>
+            <path d="M300 100 500 0V28L300 128Z" fill="url(#gr)"/>
+            <path d="M300 -100 500 0 300 100 100 0Z" fill="currentColor"/>
+            <path d="M300 -100 500 0 300 100 100 0Z" fill="none" stroke="#6fa2ff" stroke-opacity=".55" stroke-width="1.5"/>
+          </g>
+        </defs>
+        <ellipse cx="300" cy="470" rx="270" ry="80" fill="url(#glow)"/>
+        <g id="stack"></g>
+        <g stroke="#6fa2ff" stroke-width="2" fill="none" opacity=".9">
+          <path d="M300 130V30"/><circle cx="300" cy="24" r="6" fill="#1f6bff"/>
+          <path d="M220 170 260 190M380 170 340 190M220 170 260 150M380 170 340 150" stroke-opacity=".6"/>
+        </g>
+        <g fill="#c9e0ff"><circle cx="220" cy="170" r="4"/><circle cx="380" cy="170" r="4"/><circle cx="300" cy="210" r="4"/><circle cx="300" cy="130" r="4"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="en">Six areas. One partner.</span><span lang="pt">Seis frentes. Um parceiro.</span></h2>
+      <p><span lang="en">We act as the operational structure behind your company: the systems, controls, documents and logistics that let it grow without breaking.</span><span lang="pt">Atuamos como a estrutura operacional da sua empresa: os sistemas, controles, documentos e a logística que permitem crescer sem perder o controle.</span></p>
+    </div>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band dark" id="how">
+  <div class="wrap">
+    <h2><span lang="en">From idea to execution.</span><span lang="pt">Da ideia à execução.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="dot"></div><h3><span lang="en">Structure</span><span lang="pt">Estrutura</span></h3><p><span lang="en">We map how your operation runs today and design the base it needs: systems, controls and documents.</span><span lang="pt">Mapeamos como sua operação funciona hoje e desenhamos a base necessária: sistemas, controles e documentos.</span></p></div>
+      <div class="step"><div class="dot"></div><h3><span lang="en">Operation</span><span lang="pt">Operação</span></h3><p><span lang="en">We put it to work: infrastructure, finance and inventory routines, contracts and regulatory files.</span><span lang="pt">Colocamos em prática: infraestrutura, rotinas financeiras e de estoque, contratos e documentação regulatória.</span></p></div>
+      <div class="step"><div class="dot"></div><h3><span lang="en">Automation</span><span lang="pt">Automação</span></h3><p><span lang="en">We remove manual work with AI bots, Power Automate, CRM and connected processes.</span><span lang="pt">Eliminamos trabalho manual com bots e IA, Power Automate, CRM e processos integrados.</span></p></div>
+      <div class="step"><div class="dot"></div><h3><span lang="en">Results</span><span lang="pt">Resultados</span></h3><p><span lang="en">Reports and indicators show what changed, so decisions rest on numbers, not guesses.</span><span lang="pt">Relatórios e indicadores mostram o que mudou, para decidir com números, não com suposições.</span></p></div>
+    </div>
+    <p class="integr"><span lang="en">The value is in the integration: automation feeds financial control, which supports documentation, which makes expansion possible, in Brazil, the United States and beyond.</span><span lang="pt">O diferencial está na integração: a automação alimenta o controle financeiro, que sustenta a documentação, que viabiliza a expansão, no Brasil, nos EUA e além.</span></p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap split">
+    <div class="who">
+      <h2><span lang="en">Built for companies that are growing.</span><span lang="pt">Feita para empresas em crescimento.</span></h2>
+      <ul>
+        <li><span lang="en">Companies scaling faster than their back office.</span><span lang="pt">Empresas que crescem mais rápido que sua estrutura administrativa.</span></li>
+        <li><span lang="en">Businesses entering new markets, between Brazil and the USA or beyond.</span><span lang="pt">Negócios entrando em novos mercados, entre Brasil e EUA ou além.</span></li>
+        <li><span lang="en">Distributors and suppliers that need regulatory, commercial and tender documentation in order.</span><span lang="pt">Distribuidores e fornecedores que precisam de documentação regulatória, comercial e de licitações em ordem.</span></li>
+        <li><span lang="en">Teams that want efficiency, security and control without building it all in-house.</span><span lang="pt">Equipes que querem eficiência, segurança e controle sem montar tudo internamente.</span></li>
+      </ul>
+    </div>
+    <div class="founder">
+      <p class="twins"><span lang="en">Founded by twin brothers Ellison and Allison Diniz: one side runs operations and finance, the other projects and IT governance.</span><span lang="pt">Fundada pelos irmãos gêmeos Ellison e Allison Diniz: um lado comanda operações e finanças, o outro projetos e governança de TI.</span></p>
+      <h3>Ellison Diniz Castro</h3>
+      <p class="role"><span lang="en">Co-founder &amp; CEO</span><span lang="pt">Cofundador e CEO</span></p>
+      <p class="bio"><span lang="en">Over 25 years across operations, IT and finance. He ran operations at Rio de Janeiro's Galeão International Airport for seven years, leading a team of 33, implementing gate automation and supporting airport operations for the Rio 2016 Olympic Games.</span><span lang="pt">Mais de 25 anos entre operações, TI e finanças. Comandou a operação no Aeroporto Internacional do Galeão, no Rio de Janeiro, por sete anos, liderando uma equipe de 33 pessoas, implantando automação de cancelas e apoiando a operação dos Jogos Olímpicos Rio 2016.</span></p>
+      <div class="facts">
+        <div><strong>25+</strong><span lang="en">years in operations, IT and finance</span><span lang="pt">anos em operações, TI e finanças</span></div>
+        <div><strong>7</strong><span lang="en">years running airport operations</span><span lang="pt">anos na operação aeroportuária</span></div>
+        <div><strong>33</strong><span lang="en">people led on site</span><span lang="pt">pessoas lideradas em campo</span></div>
+        <div><strong>Rio 2016</strong><span lang="en">Olympic Games operation</span><span lang="pt">operação dos Jogos Olímpicos</span></div>
+      </div>
+      <p class="li-row"><a class="inlink" href="https://www.linkedin.com/in/elisondiniz/" rel="noopener noreferrer"><span lang="en">Ellison on LinkedIn</span><span lang="pt">Ellison no LinkedIn</span> →</a></p>
+      <div class="cofounder">
+        <h3>Allison Diniz</h3>
+        <p class="role"><span lang="en">Co-founder · Projects &amp; IT Governance</span><span lang="pt">Cofundador · Projetos e Governança de TI</span></p>
+        <p class="bio"><span lang="en">Project manager with a background in IT governance for the public sector. Leads project management, cybersecurity, networks and telecommunications.</span><span lang="pt">Gerente de projetos com experiência em governança de TI no setor público. Lidera gestão de projetos, cibersegurança, redes e telecomunicações.</span></p>
+        <a class="inlink" href="https://www.linkedin.com/in/allison-diniz-865a30174/" rel="noopener noreferrer"><span lang="en">Allison on LinkedIn</span><span lang="pt">Allison no LinkedIn</span> →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2><span lang="en">Technology that sustains your growth.</span><span lang="pt">Tecnologia que sustenta o seu crescimento.</span></h2>
+      <p class="lead"><span lang="en">Tell us where your operation is today and where you want it to go. We will reply with a first view of what to structure, automate and control.</span><span lang="pt">Conte onde sua operação está hoje e aonde você quer chegar. Respondemos com uma primeira visão do que estruturar, automatizar e controlar.</span></p>
+    </div>
+    <div class="cbox">
+      <div><div class="k">E-mail</div><div class="v"><a href="mailto:elisondiniz@gmail.com">elisondiniz@gmail.com</a><button class="copy" id="copy-mail" type="button"><span lang="en">Copy</span><span lang="pt">Copiar</span></button></div></div>
+      <div><div class="k">LinkedIn</div><div class="v"><a href="https://www.linkedin.com/in/elisondiniz/" rel="noopener noreferrer">linkedin.com/in/elisondiniz</a></div></div>
+      <div><div class="k"><span lang="en">Where we operate</span><span lang="pt">Onde atuamos</span></div><div class="v"><span lang="en">Based in Brazil · Serving the USA and international clients</span><span lang="pt">Sede no Brasil · Atendendo EUA e clientes internacionais</span></div></div>
+      <a class="btn pri" href="mailto:elisondiniz@gmail.com?subject=Allteck%20Infra"><span lang="en">Talk to Allteck</span><span lang="pt">Fale com a Allteck</span> →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Allteck Infra · <span lang="en">From idea to execution</span><span lang="pt">Da ideia à execução</span></span>
+    <span>allteck-infra.github.io · <span lang="en">USA · Brazil · International</span><span lang="pt">Brasil · EUA · Internacional</span></span>
+  </div>
+</footer>
+
+<script>
+{
+  const ico={
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    chart:'<path d="M4 20V12M10 20V8M16 20V4M22 20H2"/>',
+    doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/>',
+    shield:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+    truck:'<path d="M2 6h12v10H2zM14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'
+  };
+  const svc=[
+    {i:'gear',en:['Technology & Automation',['IT infrastructure','Cybersecurity','AI bots','Power Automate','Process automation','CRM']],pt:['Tecnologia e Automação',['Infraestrutura de TI','Segurança digital','Bots e IA','Power Automate','Automação de processos','CRM']]},
+    {i:'chart',en:['Management & Control',['Finance','Inventory','Invoicing and tax (NF-e / SEFAZ)','Internal controls','Reports','Reimbursable costs']],pt:['Gestão e Controle',['Finanças','Estoque','NF-e / SEFAZ','Controles','Relatórios','Custos reembolsáveis']]},
+    {i:'doc',en:['Commercial & Documentation',['Proposals','Contracts','Commercial documentation','Distributors','Public tenders','Brazil and international']],pt:['Comercial e Documentação',['Propostas','Contratos','Documentação comercial','Distribuidores','Licitações','Brasil e internacional']]},
+    {i:'shield',en:['Regulatory & Compliance',['ANVISA (Brazil health agency)','Technical catalogs','Risk management','Legal support','Regulatory support']],pt:['Regulatório e Conformidade',['ANVISA','Catálogos','Gestão de riscos','Jurídico','Apoio regulatório']]},
+    {i:'globe',en:['Digital Presence',['Websites and e-commerce','Domain and corporate email','Brand identity','Presentations','Social media']],pt:['Presença Digital',['Sites e e-commerce','Domínio e e-mail','Identidade visual','Apresentações','Social media']]},
+    {i:'truck',en:['Logistics & Events',['Logistics','Deliveries with own vehicle','Reimbursable costs','Events','Trade show booths']],pt:['Logística e Eventos',['Logística','Entregas com veículo próprio','Custos reembolsáveis','Eventos','Stands']]}
+  ];
+  const side=(d,l)=>`<div lang="${l}"><h3>${d[0]}</h3><ul>${d[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  document.getElementById('svc').innerHTML=svc.map(s=>`<article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[s.i]}</svg></div>${side(s.en,'en')}${side(s.pt,'pt')}</article>`).join('');
+
+  const tops=['#173a8c','#1b46a8','#1f54c4','#2462dc','#2d72f0','#3f86ff'];
+  const stack=document.getElementById('stack');
+  tops.forEach((c,k)=>{const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#slab');u.setAttribute('class','slab');u.setAttribute('y',String(430-k*52));u.style.color=c;u.style.animationDelay=(k*0.12)+'s';stack.appendChild(u);});
+
+  const root=document.documentElement;
+  const setLang=l=>{root.dataset.lang=l;root.lang=l==='pt'?'pt-BR':'en';document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');document.getElementById('btn-pt').setAttribute('aria-pressed',l==='pt');try{localStorage.setItem('allteck-lang',l)}catch(e){}};
+  let saved=null;try{saved=localStorage.getItem('allteck-lang')}catch(e){}
+  if(location.hash==='#pt')saved='pt';
+  setLang(saved==='pt'?'pt':'en');
+  document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+  document.getElementById('btn-pt').addEventListener('click',()=>setLang('pt'));
+
+  const cm=document.getElementById('copy-mail');
+  cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('elisondiniz@gmail.com');cm.textContent=root.dataset.lang==='pt'?'Copiado':'Copied'}catch(e){cm.textContent=root.dataset.lang==='pt'?'Selecione e copie':'Select and copy'}});
+}
+</script>
+</body>
+</html>
