@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a6FehOxyn8iCEMBZ8+lHRKQOqVB2+KDvI1mJQwj2/wo='; style-src 'sha256-LCcpSZ3DDPX3uxYeP0UYxM2KYj7auXSyq4lLlhb3LyM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DxxFLlKVZ6zSocgBDfmXIM8q7pkM/doL5VvDox0Al9I='; style-src 'sha256-rEp5DJiC0CboxUbl9+0clS/C6ZfvtVw2Vft36sGiOHw=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -142,6 +142,24 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 .btn.ghost{border:1px solid #4d63a0;color:#fff;background:transparent}
 @media(max-width:900px){.sols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.check{grid-template-columns:minmax(0,1fr)}.check-intro{position:static}}
+.game{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.gsub{color:var(--soft);margin-top:14px;font-size:17px}
+.gstats{display:flex;gap:28px;margin:22px 0}
+.gstats strong{display:block;font:800 30px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.gstats span{color:var(--soft);font-size:14px}
+.gwin{font-weight:600;margin-bottom:16px;color:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gc{aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;background:var(--navy);display:grid;place-items:center;transition:transform .25s,background .25s;padding:0}
+.gc svg{width:44%;height:44%;stroke:var(--sky);fill:none;stroke-width:1.8;opacity:0;transition:opacity .2s}
+.gc::after{content:"A";font:800 26px "Red Hat Display",sans-serif;color:#2b4a8a;grid-area:1/1}
+.gc svg{grid-area:1/1}
+.gc.up,.gc.done{background:var(--panel);outline:2px solid var(--blue);transform:rotateY(180deg)}
+.gc.up svg,.gc.done svg{opacity:1;transform:scaleX(-1)}
+.gc.up::after,.gc.done::after{content:""}
+.gc.done{outline-color:#2fbf71}
+.gc:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.gc{transition:none}}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}.board{gap:8px}}
 </style>
 </head>
 <body>
@@ -265,6 +283,19 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
       <div class="result" id="result" aria-live="polite"></div>
     </div>
     <form class="quiz" id="quiz"></form>
+  </div>
+</section>
+
+<section class="band" id="game">
+  <div class="wrap game">
+    <div>
+      <h2><span lang="en">Take a break: match the pairs.</span><span lang="pt">Uma pausa: encontre os pares.</span></h2>
+      <p class="gsub"><span lang="en">Six areas, twelve cards. Find every pair in as few moves as you can. Fun for any age.</span><span lang="pt">Seis áreas, doze cartas. Encontre todos os pares com o menor número de jogadas. Diversão para qualquer idade.</span></p>
+      <div class="gstats"><div><strong id="gmoves">0</strong><span lang="en">moves</span><span lang="pt">jogadas</span></div><div><strong id="gtime">0s</strong><span lang="en">time</span><span lang="pt">tempo</span></div><div><strong id="gbest">–</strong><span lang="en">best</span><span lang="pt">recorde</span></div></div>
+      <p class="gwin" id="gwin" hidden><span lang="en">You did it! Now check your company in 2 minutes.</span><span lang="pt">Conseguiu! Agora faça o diagnóstico da sua empresa em 2 minutos.</span> <a href="#check">→</a></p>
+      <button class="btn pri" type="button" id="grestart"><span lang="en">New game</span><span lang="pt">Novo jogo</span></button>
+    </div>
+    <div class="board" id="board" aria-label="Memory game"></div>
   </div>
 </section>
 
@@ -424,6 +455,31 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
   document.getElementById('btn-en').addEventListener('click',render);
   document.getElementById('btn-pt').addEventListener('click',render);
 
+  const board=document.getElementById('board');
+  const gm=document.getElementById('gmoves'),gt=document.getElementById('gtime'),gb=document.getElementById('gbest'),gw=document.getElementById('gwin');
+  let deck=[],open=[],moves=0,found=0,t0=0,tick=null,lock=false;
+  let best=null;try{best=JSON.parse(localStorage.getItem('allteck-best')||'null')}catch(e){}
+  const showBest=()=>{gb.textContent=best?best+'':'–'};
+  const newGame=()=>{
+    const keys=Object.keys(ico);deck=keys.concat(keys);
+    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+    board.innerHTML=deck.map((k,i)=>`<button class="gc" type="button" data-i="${i}" aria-label="Card ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg></button>`).join('');
+    open=[];moves=0;found=0;t0=0;lock=false;clearInterval(tick);tick=null;gm.textContent='0';gt.textContent='0s';gw.hidden=true;showBest();
+  };
+  board.addEventListener('click',e=>{
+    const c=e.target.closest('.gc');if(!c||lock||c.classList.contains('up')||c.classList.contains('done'))return;
+    if(!tick){t0=Date.now();tick=setInterval(()=>{gt.textContent=Math.round((Date.now()-t0)/1000)+'s'},500);}
+    c.classList.add('up');open.push(c);
+    if(open.length<2)return;
+    moves++;gm.textContent=moves+'';
+    const [a,b]=open;open=[];
+    if(deck[a.dataset.i]===deck[b.dataset.i]){a.classList.replace('up','done');b.classList.replace('up','done');found++;
+      if(found===deck.length/2){clearInterval(tick);gw.hidden=false;if(!best||moves<best){best=moves;try{localStorage.setItem('allteck-best',JSON.stringify(best))}catch(e){}showBest();}}
+    }else{lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},700);}
+  });
+  document.getElementById('grestart').addEventListener('click',newGame);
+  newGame();
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
   const cm=document.getElementById('copy-mail');
   cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('elisondiniz@gmail.com');cm.textContent=root.dataset.lang==='pt'?'Copiado':'Copied'}catch(e){cm.textContent=root.dataset.lang==='pt'?'Selecione e copie':'Select and copy'}});
 }
