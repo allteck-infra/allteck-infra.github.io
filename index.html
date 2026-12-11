@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s='; style-src 'sha256-AFc/Apsst8uTSIf5jhyM3+aAZ+XRixs40FlSoOEBh/4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s='; style-src 'sha256-7UxxGw+8UaYU8i6HYJgKY+Q/WKQCamoUaOqiBhNkRUk=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,6 +101,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .facts div{border-top:2px solid var(--blue);padding-top:12px}
 .facts strong{display:block;font:800 clamp(26px,3vw,34px) "Red Hat Display",sans-serif;white-space:nowrap}
 .facts span{color:var(--soft);font-size:15px}
+.facts div:last-child:nth-child(odd){grid-column:1/-1}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .twins{margin:0 0 22px;font-size:17px}
 .bio{margin-top:12px;color:var(--soft)}
@@ -369,12 +370,11 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
       <p class="twins"><span lang="en">Founded by twin brothers Ellison and Allison Diniz: one side runs operations and finance, the other projects and IT governance.</span><span lang="pt">Fundada pelos irmãos gêmeos Ellison e Allison Diniz: um lado comanda operações e finanças, o outro projetos e governança de TI.</span></p>
       <h3>Ellison Diniz Castro</h3>
       <p class="role"><span lang="en">Co-founder &amp; CEO</span><span lang="pt">Cofundador e CEO</span></p>
-      <p class="bio"><span lang="en">Over 25 years across operations, IT and finance. He ran operations at Rio de Janeiro's Galeão International Airport for seven years, leading a team of 33, implementing gate automation and supporting airport operations for the Rio 2016 Olympic Games.</span><span lang="pt">Mais de 25 anos entre operações, TI e finanças. Comandou a operação no Aeroporto Internacional do Galeão, no Rio de Janeiro, por sete anos, liderando uma equipe de 33 pessoas, implantando automação de cancelas e apoiando a operação dos Jogos Olímpicos Rio 2016.</span></p>
+      <p class="bio"><span lang="en">Over 25 years across operations, IT and finance. He ran operations at Rio de Janeiro's Galeão International Airport for seven years, leading a team of 33 and implementing gate automation.</span><span lang="pt">Mais de 25 anos entre operações, TI e finanças. Comandou a operação no Aeroporto Internacional do Galeão, no Rio de Janeiro, por sete anos, liderando uma equipe de 33 pessoas e implantando a automação de cancelas.</span></p>
       <div class="facts">
         <div><strong>25+</strong><span lang="en">years in operations, IT and finance</span><span lang="pt">anos em operações, TI e finanças</span></div>
         <div><strong>7</strong><span lang="en">years running airport operations</span><span lang="pt">anos na operação aeroportuária</span></div>
         <div><strong>33</strong><span lang="en">people led on site</span><span lang="pt">pessoas lideradas em campo</span></div>
-        <div><strong>Rio 2016</strong><span lang="en">Olympic Games operation</span><span lang="pt">operação dos Jogos Olímpicos</span></div>
       </div>
       <p class="li-row"><a class="inlink" href="https://www.linkedin.com/in/elisondiniz/" rel="noopener noreferrer"><span lang="en">Ellison on LinkedIn</span><span lang="pt">Ellison no LinkedIn</span> →</a></p>
       <div class="cofounder">
