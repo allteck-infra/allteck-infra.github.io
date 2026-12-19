@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-D6A+x4zaCk35hgYKmRaKSS4rgbSOLAqeEk3a1RgCVjM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-/VxEcpzK+DwTKkkJPJDIFXIMx69Sf9LL7rR5WAPb8wg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,6 +190,8 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 .cglow{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(440px circle at var(--gx,-999px) var(--gy,-999px),rgba(111,162,255,.11),transparent 62%);mix-blend-mode:normal;transition:opacity .6s;opacity:0}
 html.cg-on .cglow{opacity:1}
 @media (hover:none),(prefers-reduced-motion:reduce){.cglow{display:none}}
+.sol a.visit{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue);text-decoration:none}
+.sol a.visit:hover{text-decoration:underline}
 </style>
 <link rel="canonical" href="https://allteck-infra.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://allteck-infra.github.io/#ellison","name":"Ellison Diniz Castro","givenName":"Ellison","familyName":"Diniz Castro","alternateName":["Elison Diniz","Ellison Diniz","Elison Diniz Castro","Ellison Augusto Diniz Teixeira Castro"],"jobTitle":"Co-founder & CEO","worksFor":{"@id":"https://allteck-infra.github.io/#org"},"url":"https://allteck-infra.github.io/#about","knowsAbout":["IT infrastructure","Business process automation","Artificial intelligence","Business audit","Brazil tax reform (IBS/CBS)","Operations management"],"knowsLanguage":["pt-BR","en"],"homeLocation":{"@type":"Country","name":"Brazil"},"sameAs":["https://www.linkedin.com/in/elisondiniz/","https://github.com/Elisondiniz","https://www.instagram.com/diniz.elison/"]},{"@type":"Person","@id":"https://allteck-infra.github.io/#allison","name":"Allison Diniz","jobTitle":"Co-founder","worksFor":{"@id":"https://allteck-infra.github.io/#org"},"sameAs":["https://www.linkedin.com/in/allison-diniz-865a30174/"]},{"@type":"Organization","@id":"https://allteck-infra.github.io/#org","name":"Allteck Group","alternateName":["Allteck Infra","ALLTECK GROUP"],"url":"https://allteck-infra.github.io/","slogan":"From strategy to execution","email":"elisondiniz@gmail.com","founder":[{"@id":"https://allteck-infra.github.io/#ellison"},{"@id":"https://allteck-infra.github.io/#allison"}],"areaServed":["BR","Worldwide"],"address":{"@type":"PostalAddress","addressCountry":"BR"},"sameAs":["https://github.com/allteck-infra"],"subOrganization":[{"@type":"AutoDealer","name":"ALLtekCar","url":"https://allteck-infra.github.io/alltekcar/","areaServed":"Rio de Janeiro","sameAs":["https://www.instagram.com/alltekcar_/"]},{"@type":"Organization","name":"Eletro-posto","url":"https://allteck-infra.github.io/eletroposto/","areaServed":"Rio de Janeiro"}]},{"@type":"WebSite","@id":"https://allteck-infra.github.io/#site","url":"https://allteck-infra.github.io/","name":"Allteck Group","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://allteck-infra.github.io/#org"}}]}</script>
@@ -205,6 +207,7 @@ html.cg-on .cglow{opacity:1}
       <a href="#services"><span lang="en">Services</span><span lang="pt">Serviços</span></a>
       <a href="#audit"><span lang="en">Audit</span><span lang="pt">Auditoria</span></a>
       <a href="#solutions"><span lang="en">Solutions</span><span lang="pt">Soluções</span></a>
+      <a href="#work"><span lang="en">Work</span><span lang="pt">Portfólio</span></a>
       <a href="#check"><span lang="en">Free check</span><span lang="pt">Diagnóstico</span></a>
       <a href="#about"><span lang="en">About</span><span lang="pt">Sobre</span></a>
       <a href="#contact"><span lang="en">Contact</span><span lang="pt">Contato</span></a>
@@ -319,6 +322,53 @@ html.cg-on .cglow{opacity:1}
       </article>
     </div>
     <p class="src"><span lang="en">Sources: Receita Federal / CGIBS schedule for IBS and CBS on e-invoices; ANVISA, "Exporting to Brazil".</span><span lang="pt">Fontes: cronograma Receita Federal / CGIBS para IBS e CBS nos documentos fiscais; ANVISA, "Exporting to Brazil".</span></p>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="en">Sites we've built.</span><span lang="pt">Sites que criamos.</span></h2>
+      <p><span lang="en">Each one designed from scratch, with security protection and signed by Ellison Diniz.</span><span lang="pt">Cada um criado do zero, com proteção de segurança e assinatura de Ellison Diniz.</span></p>
+    </div>
+    <div class="sols">
+      <article class="sol work">
+        <p class="tag"><span lang="en">Gift baskets · Belo Horizonte</span><span lang="pt">Cestas personalizadas · Belo Horizonte</span></p>
+        <h3>Cris Cestas</h3>
+        <p class="pain"><span lang="en">Catalog, custom messages for each basket and WhatsApp ordering.</span><span lang="pt">Catálogo, mensagens personalizadas por cesta e pedidos pelo WhatsApp.</span></p>
+        <a class="visit" href="https://criscestas.github.io/" target="_blank" rel="noopener noreferrer"><span lang="en">Visit site ↗</span><span lang="pt">Ver site ↗</span></a>
+      </article>
+      <article class="sol work">
+        <p class="tag"><span lang="en">Arabic perfumes · Rio de Janeiro</span><span lang="pt">Perfumes árabes · Rio de Janeiro</span></p>
+        <h3>Oud Rio Perfumes</h3>
+        <p class="pain"><span lang="en">Fragrance catalog with WhatsApp service.</span><span lang="pt">Catálogo de fragrâncias com atendimento pelo WhatsApp.</span></p>
+        <a class="visit" href="https://oudrio.github.io/" target="_blank" rel="noopener noreferrer"><span lang="en">Visit site ↗</span><span lang="pt">Ver site ↗</span></a>
+      </article>
+      <article class="sol work">
+        <p class="tag"><span lang="en">Architecture · Portfolio</span><span lang="pt">Arquitetura · Portfólio</span></p>
+        <h3>Carlos Fernando</h3>
+        <p class="pain"><span lang="en">Portfolio for an architect and urban planner, with projects and contact.</span><span lang="pt">Portfólio de arquiteto e urbanista, com projetos e contato.</span></p>
+        <a class="visit" href="https://allteck-infra.github.io/carlos-fernando/" target="_blank" rel="noopener noreferrer"><span lang="en">Visit site ↗</span><span lang="pt">Ver site ↗</span></a>
+      </article>
+      <article class="sol work">
+        <p class="tag"><span lang="en">Allteck Group · Vehicles</span><span lang="pt">Allteck Group · Veículos</span></p>
+        <h3>ALLtekCar</h3>
+        <p class="pain"><span lang="en">Exclusive vehicles in Rio de Janeiro.</span><span lang="pt">Veículos exclusivos no Rio de Janeiro.</span></p>
+        <a class="visit" href="https://allteck-infra.github.io/alltekcar/" target="_blank" rel="noopener noreferrer"><span lang="en">Visit site ↗</span><span lang="pt">Ver site ↗</span></a>
+      </article>
+      <article class="sol work">
+        <p class="tag"><span lang="en">Allteck Group · EV charging</span><span lang="pt">Allteck Group · Recarga elétrica</span></p>
+        <h3>Eletro-posto</h3>
+        <p class="pain"><span lang="en">Electric vehicle charging project in Rio de Janeiro.</span><span lang="pt">Projeto de recarga de veículos elétricos no Rio de Janeiro.</span></p>
+        <a class="visit" href="https://allteck-infra.github.io/eletroposto/" target="_blank" rel="noopener noreferrer"><span lang="en">Visit site ↗</span><span lang="pt">Ver site ↗</span></a>
+      </article>
+      <article class="sol work">
+        <p class="tag"><span lang="en">Your business</span><span lang="pt">Seu negócio</span></p>
+        <h3>Next: yours</h3>
+        <p class="pain"><span lang="en">Premium, secure sites with fast delivery.</span><span lang="pt">Sites sofisticados e seguros, com entrega rápida.</span></p>
+        <a class="visit" href="#contact"><span lang="en">Talk to us →</span><span lang="pt">Fale conosco →</span></a>
+      </article>
+    </div>
   </div>
 </section>
 
