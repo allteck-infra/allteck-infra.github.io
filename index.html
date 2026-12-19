@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s='; style-src 'sha256-7UxxGw+8UaYU8i6HYJgKY+Q/WKQCamoUaOqiBhNkRUk=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-D6A+x4zaCk35hgYKmRaKSS4rgbSOLAqeEk3a1RgCVjM=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,6 +186,10 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 .anim .btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,107,255,.28)}
 .anim .sol.in:hover,.anim #svc>.in:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,24,56,.18)}
 @media (prefers-reduced-motion:reduce){.anim .hero h1,.anim .hero .lead,.anim .hero .ctas{animation:none}.anim .rv{opacity:1;transform:none;transition:none}.anim .btn:hover,.anim .sol.in:hover,.anim #svc>.in:hover{transform:none}}
+/* luz do cursor */
+.cglow{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(440px circle at var(--gx,-999px) var(--gy,-999px),rgba(111,162,255,.11),transparent 62%);mix-blend-mode:normal;transition:opacity .6s;opacity:0}
+html.cg-on .cglow{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){.cglow{display:none}}
 </style>
 <link rel="canonical" href="https://allteck-infra.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://allteck-infra.github.io/#ellison","name":"Ellison Diniz Castro","givenName":"Ellison","familyName":"Diniz Castro","alternateName":["Elison Diniz","Ellison Diniz","Elison Diniz Castro","Ellison Augusto Diniz Teixeira Castro"],"jobTitle":"Co-founder & CEO","worksFor":{"@id":"https://allteck-infra.github.io/#org"},"url":"https://allteck-infra.github.io/#about","knowsAbout":["IT infrastructure","Business process automation","Artificial intelligence","Business audit","Brazil tax reform (IBS/CBS)","Operations management"],"knowsLanguage":["pt-BR","en"],"homeLocation":{"@type":"Country","name":"Brazil"},"sameAs":["https://www.linkedin.com/in/elisondiniz/","https://github.com/Elisondiniz","https://www.instagram.com/diniz.elison/"]},{"@type":"Person","@id":"https://allteck-infra.github.io/#allison","name":"Allison Diniz","jobTitle":"Co-founder","worksFor":{"@id":"https://allteck-infra.github.io/#org"},"sameAs":["https://www.linkedin.com/in/allison-diniz-865a30174/"]},{"@type":"Organization","@id":"https://allteck-infra.github.io/#org","name":"Allteck Group","alternateName":["Allteck Infra","ALLTECK GROUP"],"url":"https://allteck-infra.github.io/","slogan":"From strategy to execution","email":"elisondiniz@gmail.com","founder":[{"@id":"https://allteck-infra.github.io/#ellison"},{"@id":"https://allteck-infra.github.io/#allison"}],"areaServed":["BR","Worldwide"],"address":{"@type":"PostalAddress","addressCountry":"BR"},"sameAs":["https://github.com/allteck-infra"],"subOrganization":[{"@type":"AutoDealer","name":"ALLtekCar","url":"https://allteck-infra.github.io/alltekcar/","areaServed":"Rio de Janeiro","sameAs":["https://www.instagram.com/alltekcar_/"]},{"@type":"Organization","name":"Eletro-posto","url":"https://allteck-infra.github.io/eletroposto/","areaServed":"Rio de Janeiro"}]},{"@type":"WebSite","@id":"https://allteck-infra.github.io/#site","url":"https://allteck-infra.github.io/","name":"Allteck Group","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://allteck-infra.github.io/#org"}}]}</script>
@@ -532,6 +536,9 @@ const els=[...document.querySelectorAll('.sec-head,#svc>*,.sol,.step,.check-intr
 const n=new Map();els.forEach(e=>{const p=e.parentElement,k=n.get(p)||0;n.set(p,k+1);e.classList.add('rv');e.style.transitionDelay=Math.min(k,5)*90+'ms';});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';},1400);}),{rootMargin:'0px 0px -40px 0px',threshold:.01});
 els.forEach(e=>io.observe(e));}catch(e){}})();
+</script>
+<script>
+(()=>{if(matchMedia('(hover:none),(prefers-reduced-motion:reduce)').matches)return;const R=document.documentElement,g=document.createElement('div');g.className='cglow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);let x=-999,y=-999,f=0;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;R.classList.add('cg-on');if(!f)f=requestAnimationFrame(()=>{f=0;R.style.setProperty('--gx',x+'px');R.style.setProperty('--gy',y+'px')})},{passive:true});document.addEventListener('pointerleave',()=>R.classList.remove('cg-on'))})();
 </script>
 </body>
 </html>
