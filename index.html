@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="pt-BR" data-lang="pt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OyWUcoRUR68uj/yp+5KIr2OLcmLNEdT5KC1HRRx7y8s=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-/VxEcpzK+DwTKkkJPJDIFXIMx69Sf9LL7rR5WAPb8wg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eSJXlaMC5Px6TbLroeGQhm88r0fyk1gaN4clnELQBII=' 'sha256-vbaU2afIbM3D1HBxOrRs58s2AxuOX2bXjNlzAHAMsFo='; style-src 'sha256-/VxEcpzK+DwTKkkJPJDIFXIMx69Sf9LL7rR5WAPb8wg=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -213,8 +213,8 @@ html.cg-on .cglow{opacity:1}
       <a href="#contact"><span lang="en">Contact</span><span lang="pt">Contato</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language">
-      <button id="btn-en" type="button" aria-pressed="true">EN</button>
-      <button id="btn-pt" type="button" aria-pressed="false">PT</button>
+      <button id="btn-en" type="button" aria-pressed="false">EN</button>
+      <button id="btn-pt" type="button" aria-pressed="true">PT</button>
     </div>
   </div>
 </nav>
@@ -503,9 +503,8 @@ html.cg-on .cglow{opacity:1}
 
   const root=document.documentElement;
   const setLang=l=>{root.dataset.lang=l;root.lang=l==='pt'?'pt-BR':'en';document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');document.getElementById('btn-pt').setAttribute('aria-pressed',l==='pt');try{localStorage.setItem('allteck-lang',l)}catch(e){}};
-  let saved=null;try{saved=localStorage.getItem('allteck-lang')}catch(e){}
   if(location.hash==='#pt')saved='pt';
-  setLang(saved==='pt'?'pt':'en');
+  setLang('pt');
   document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
   document.getElementById('btn-pt').addEventListener('click',()=>setLang('pt'));
 
